@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Screen-space confirmation prompt, driven by ConfirmDialog. Hidden (class "hidden") until shown.
+    Styles come from the panel theme (Theme/Main.tss -> Main.uss tokens + Dialog.uss).
+-->
+<ui:UXML
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ui="UnityEngine.UIElements"
+    xmlns:uie="UnityEditor.UIElements"
+    xsi:noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd"
+    editor-extension-mode="False"
+>
+    <ui:VisualElement name="dialog-overlay" class="dialog-overlay hidden">
+        <ui:VisualElement name="dialog-backdrop" class="dialog-backdrop" picking-mode="Ignore" />
+        <AnimatedPanel name="dialog" class="dialog">
+            <ui:Label name="dialog-title" text="Are you sure?" class="dialog__title" />
+            <ui:Label name="dialog-message" text="" class="dialog__message" />
+            <ui:VisualElement name="dialog-actions" class="dialog__actions">
+                <ui:Button name="dialog-cancel" text="No" class="dialog-button" />
+                <ui:Button name="dialog-confirm" text="Yes" class="dialog-button dialog-button--danger" />
+            </ui:VisualElement>
+        </AnimatedPanel>
+    </ui:VisualElement>
+</ui:UXML>

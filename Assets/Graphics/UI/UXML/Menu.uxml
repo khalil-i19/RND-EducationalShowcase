@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    World-space main menu. Styles come from the panel theme (Theme/Main.tss -> Main.uss tokens + Menu.uss);
+    in UI Builder pick "Main" as the canvas theme to preview them.
+    Pages: elements with class "menu-page", switched by MenuController.
+    MenuButton target-page: page to open ("back" = previous page). Without it, the button name is an item/action.
+-->
+<ui:UXML
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ui="UnityEngine.UIElements"
+    xmlns:uie="UnityEditor.UIElements"
+    xsi:noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd"
+    editor-extension-mode="False"
+>
+    <ui:VisualElement name="menu-root" class="menu-root">
+        <ui:VisualElement name="menu-panel" class="menu-panel">
+
+            <!-- Categories -->
+            <ui:VisualElement name="page-categories" class="menu-page">
+                <ui:Label name="title" text="Educational Showcase" class="menu-title" />
+                <ui:Label name="subtitle" text="Select a category" class="menu-subtitle" />
+                <MenuButton name="button-machine-parts" label="Machine Parts" target-page="page-machine-parts" />
+                <MenuButton name="button-factory-complex" label="Factory Complex" target-page="page-factory-complex" />
+                <ui:VisualElement class="menu-separator" />
+                <MenuButton name="button-exit" label="Exit" class="menu-button--danger" />
+            </ui:VisualElement>
+
+            <!-- Machine Parts -->
+            <ui:VisualElement name="page-machine-parts" class="menu-page hidden">
+                <ui:Label name="title" text="Machine Parts" class="menu-title" />
+                <ui:Label name="subtitle" text="Select a machine part to view" class="menu-subtitle" />
+                <MenuButton name="item-steam-turbine" label="Steam Turbine" />
+                <ui:VisualElement class="menu-separator" />
+                <MenuButton name="button-back" label="Back" target-page="back" class="menu-button--secondary" />
+            </ui:VisualElement>
+
+            <!-- Factory Complex -->
+            <ui:VisualElement name="page-factory-complex" class="menu-page hidden">
+                <ui:Label name="title" text="Factory Complex" class="menu-title" />
+                <ui:Label name="subtitle" text="Select a facility to view" class="menu-subtitle" />
+                <MenuButton name="item-warehouse" label="Warehouse" />
+                <ui:VisualElement class="menu-separator" />
+                <MenuButton name="button-back" label="Back" target-page="back" class="menu-button--secondary" />
+            </ui:VisualElement>
+
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

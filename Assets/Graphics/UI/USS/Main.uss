@@ -1,0 +1,89 @@
+/*
+ * Main.uss — shared design tokens and utility classes.
+ * Imported by Theme/Main.tss, so every panel using that theme (screen- and world-space) gets these.
+ * Component sheets (Menu.uss, Dialog.uss, ...) only reference the variables below: change a colour here
+ * and every document follows.
+ */
+:root {
+    /* Palette: plain black on white, made for the light photo studio skybox. Hover / pressed / selected states
+       invert (accent background + text-on-accent). Button state rules use .unity-button...:enabled so they outrank
+       the default theme's grey .unity-button:hover:enabled. */
+    --color-background: rgb(255, 255, 255);
+    --color-surface: rgb(255, 255, 255);
+    --color-surface-raised: rgb(255, 255, 255);
+    /* Background of the screen-space panels (Panel.uss): see-through white. */
+    --color-panel: rgba(255, 255, 255, 0.5);
+    --color-overlay: rgba(0, 0, 0, 0.5);
+
+    --color-primary: rgb(0, 0, 0);
+    --color-primary-soft: rgb(255, 255, 255);
+    --color-accent: rgb(0, 0, 0);
+    --color-secondary: rgb(0, 0, 0);
+    --color-danger: rgb(0, 0, 0);
+    --color-danger-soft: rgb(255, 255, 255);
+
+    --color-text-primary: rgb(0, 0, 0);
+    --color-text-secondary: rgb(0, 0, 0);
+    --color-text-on-accent: rgb(255, 255, 255);
+    --color-border: rgb(0, 0, 0);
+    --color-disabled: rgb(165, 165, 165);
+
+    /* Type scale */
+    --font-size-small: 22px;
+    --font-size-medium: 32px;
+    --font-size-large: 44px;
+    --font-size-title: 64px;
+
+    /* Shape & spacing */
+    --radius-small: 6px;
+    --radius-medium: 12px;
+    --border-width: 2px;
+    /* Outside of a screen-space panel to its white background: border + 2px gap (Panel.uss). */
+    --panel-inset: 4px;
+    --spacing-small: 8px;
+    --spacing-medium: 16px;
+    --spacing-large: 32px;
+    --spacing-panel-vertical: 48px;
+    --spacing-panel-horizontal: 64px;
+    --spacing-button-horizontal: 32px;
+
+    color: var(--color-text-primary);
+}
+
+.text-small {
+    font-size: var(--font-size-small);
+}
+
+.text-medium {
+    font-size: var(--font-size-medium);
+}
+
+.text-large {
+    font-size: var(--font-size-large);
+}
+
+.text-title {
+    font-size: var(--font-size-title);
+    -unity-font-style: bold;
+}
+
+.color-text-primary {
+    color: var(--color-text-primary);
+    border-left-color: rgba(0, 0, 0, 0);
+    border-right-color: rgba(0, 0, 0, 0);
+    border-top-color: rgba(0, 0, 0, 0);
+    border-bottom-color: rgba(0, 0, 0, 0);
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.color-text-secondary {
+    color: var(--color-text-secondary);
+}
+
+/* Hides an element without destroying it (pages, dialogs). */
+.hidden {
+    display: none;
+}

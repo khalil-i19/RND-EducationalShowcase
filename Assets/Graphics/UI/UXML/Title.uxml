@@ -1,0 +1,6 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/Graphics/UI/USS/Main.uss?fileID=7433441132597879392&amp;guid=a4abe43341ad4c24182cefebb02e5218&amp;type=3#Main"/>
+    <ui:VisualElement style="flex-grow: 1; justify-content: center; align-items: center;">
+        <ui:Button text="Tap to Continue" class="text-medium color-text-primary" style="background-color: rgba(188, 188, 188, 0); position: relative; top: 0%; left: 0%; flex-basis: auto; width: 320px; height: 60px; right: 0; bottom: 0; white-space: nowrap; text-overflow: clip; border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0;"/>
+    </ui:VisualElement>
+</ui:UXML>

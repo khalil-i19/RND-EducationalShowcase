@@ -1,0 +1,15 @@
+<!--
+  Keeps UI Toolkit members that UIElementModifier and UIElementPropertySelector reach only through reflection
+  (IStyle setters, Style* constructors) from being removed by managed code stripping in IL2CPP builds.
+-->
+<linker>
+  <assembly fullname="UnityEngine.UIElementsModule">
+    <type fullname="UnityEngine.UIElements.IStyle" preserve="all" />
+    <type fullname="UnityEngine.UIElements.InlineStyleAccess" preserve="all" />
+    <type fullname="UnityEngine.UIElements.IStyleValue`1" preserve="all" />
+    <type fullname="UnityEngine.UIElements.Style*" preserve="all" />
+    <type fullname="UnityEngine.UIElements.Length" preserve="all" />
+    <!-- UIElementPropertySelector reads current style values through IResolvedStyle by reflection. -->
+    <type fullname="UnityEngine.UIElements.IResolvedStyle" preserve="all" />
+  </assembly>
+</linker>

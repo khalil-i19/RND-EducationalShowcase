@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Screen-space navigation toolbar for the 3D view, driven by ViewToolbar -> SceneViewController.
+    Gives on-screen buttons for actions whose keys browsers intercept in WebGL (Esc, Alt, ...).
+    Styles come from the panel theme (Theme/Main.tss -> Main.uss tokens + Toolbar.uss).
+-->
+<ui:UXML
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ui="UnityEngine.UIElements"
+    xmlns:uie="UnityEditor.UIElements"
+    xsi:noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd"
+    editor-extension-mode="False"
+>
+    <ui:VisualElement name="view-toolbar-root" class="view-toolbar-root" picking-mode="Ignore">
+        <AnimatedPanel name="view-hint-panel" class="view-toolbar__hint-panel" picking-mode="Ignore">
+            <ui:Label name="view-hint" text="Drag: selected tool | Right-drag: look | Middle-drag: pan | Scroll: zoom | WASD/QE: move" class="view-toolbar__hint" picking-mode="Ignore" />
+        </AnimatedPanel>
+        <AnimatedPanel name="view-toolbar" class="view-toolbar">
+            <ui:Button name="view-back" text="Back" tooltip="Back to the menu (Esc)" class="toolbar-button" />
+            <ui:VisualElement class="view-toolbar__separator" />
+            <ui:VisualElement name="view-tools" class="view-toolbar__group">
+                <ui:Button name="tool-orbit" text="Orbit" tooltip="Left drag orbits around the object (Alt + left drag)" class="toolbar-button" />
+                <ui:Button name="tool-pan" text="Pan" tooltip="Left drag pans the view (middle drag)" class="toolbar-button" />
+                <ui:Button name="tool-look" text="Look" tooltip="Left drag looks around (right drag)" class="toolbar-button" />
+            </ui:VisualElement>
+            <ui:VisualElement class="view-toolbar__separator" />
+            <ui:Button name="view-zoom-out" text="-" tooltip="Zoom out (scroll)" class="toolbar-button toolbar-button--icon" />
+            <ui:Button name="view-zoom-in" text="+" tooltip="Zoom in (scroll)" class="toolbar-button toolbar-button--icon" />
+            <ui:VisualElement class="view-toolbar__separator" />
+            <ui:Button name="view-frame" text="Frame" tooltip="Frame the object (F)" class="toolbar-button" />
+        </AnimatedPanel>
+    </ui:VisualElement>
+</ui:UXML>

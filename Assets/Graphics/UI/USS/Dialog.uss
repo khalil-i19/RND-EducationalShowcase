@@ -1,0 +1,121 @@
+/*
+ * Dialog.uss — screen-space modal dialogs (UXML/ConfirmDialog.uxml). Uses the tokens in Main.uss.
+ * Buttons are plain Buttons (.dialog-button): an instant hover highlight only, no animated colour or text lift
+ * like the world-space MenuButton. Imported by Theme/Main.tss.
+ */
+
+.dialog-overlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Its own element, so it can fade in without fading the dialog. */
+.dialog-backdrop {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--color-overlay);
+}
+
+.dialog {
+    width: 640px;
+    padding-top: var(--spacing-large);
+    padding-bottom: var(--spacing-large);
+    padding-left: var(--spacing-large);
+    padding-right: var(--spacing-large);
+}
+
+.dialog__title {
+    font-size: var(--font-size-large);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    color: var(--color-text-primary);
+    margin-bottom: var(--spacing-small);
+}
+
+.dialog__message {
+    font-size: var(--font-size-small);
+    -unity-text-align: middle-center;
+    white-space: normal;
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-large);
+}
+
+.dialog__actions {
+    flex-direction: row;
+}
+
+.dialog-button {
+    flex-grow: 1;
+    flex-basis: 0;
+    height: 72px;
+    margin-top: 0;
+    margin-bottom: 0;
+    margin-left: var(--spacing-small);
+    margin-right: var(--spacing-small);
+    padding-top: 0;
+    padding-bottom: 0;
+    padding-left: var(--spacing-medium);
+    padding-right: var(--spacing-medium);
+    font-size: var(--font-size-medium);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    color: var(--color-text-primary);
+    background-color: var(--color-primary-soft);
+    border-top-width: var(--border-width);
+    border-bottom-width: var(--border-width);
+    border-left-width: var(--border-width);
+    border-right-width: var(--border-width);
+    border-top-color: var(--color-border);
+    border-bottom-color: var(--color-border);
+    border-left-color: var(--color-border);
+    border-right-color: var(--color-border);
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    transition-duration: 0s;
+}
+
+.unity-button.dialog-button:hover:enabled {
+    background-color: var(--color-accent);
+    color: var(--color-text-on-accent);
+    border-top-color: var(--color-accent);
+    border-bottom-color: var(--color-accent);
+    border-left-color: var(--color-accent);
+    border-right-color: var(--color-accent);
+}
+
+.unity-button.dialog-button:active:enabled {
+    color: var(--color-text-on-accent);
+    background-color: var(--color-primary);
+}
+
+.dialog-button--danger {
+    background-color: var(--color-danger-soft);
+    border-top-color: var(--color-danger);
+    border-bottom-color: var(--color-danger);
+    border-left-color: var(--color-danger);
+    border-right-color: var(--color-danger);
+}
+
+.unity-button.dialog-button--danger:hover:enabled {
+    color: var(--color-text-on-accent);
+    background-color: var(--color-danger);
+    border-top-color: var(--color-text-primary);
+    border-bottom-color: var(--color-text-primary);
+    border-left-color: var(--color-text-primary);
+    border-right-color: var(--color-text-primary);
+}
+
+.unity-button.dialog-button--danger:active:enabled {
+    color: var(--color-text-on-accent);
+    background-color: var(--color-danger);
+}

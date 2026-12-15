@@ -1,0 +1,187 @@
+/*
+ * Menu.uss — world-space menu (UXML/Menu.uxml) and the reusable MenuButton control.
+ * Colours/sizes come from the tokens in Main.uss. Imported by Theme/Main.tss.
+ *
+ * Hover animation uses USS transitions: the panel animates them itself, with no script running per frame
+ * and no per-frame allocations (cheap on WebGL).
+ */
+
+/* ---------- Menu layout ---------- */
+
+/* The panel fills the whole document (UIDocument fixed size), so the document's collider and bounds are exactly
+   the visible panel: no invisible margin around it that still catches the pointer. */
+.menu-root {
+    flex-grow: 1;
+    align-items: stretch;
+}
+
+.menu-panel {
+    flex-grow: 1;
+    justify-content: flex-start;
+    padding-top: var(--spacing-panel-vertical);
+    padding-bottom: var(--spacing-panel-vertical);
+    padding-left: var(--spacing-panel-horizontal);
+    padding-right: var(--spacing-panel-horizontal);
+    background-color: var(--color-surface);
+    border-top-width: var(--border-width);
+    border-bottom-width: var(--border-width);
+    border-left-width: var(--border-width);
+    border-right-width: var(--border-width);
+    border-top-color: var(--color-border);
+    border-bottom-color: var(--color-border);
+    border-left-color: var(--color-border);
+    border-right-color: var(--color-border);
+    border-top-left-radius: var(--radius-medium);
+    border-top-right-radius: var(--radius-medium);
+    border-bottom-left-radius: var(--radius-medium);
+    border-bottom-right-radius: var(--radius-medium);
+}
+
+.menu-page {
+    align-items: stretch;
+}
+
+.menu-title {
+    font-size: var(--font-size-title);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    color: var(--color-text-primary);
+    white-space: normal;
+    padding-top: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    padding-right: 0;
+    margin-top: 0;
+    margin-bottom: var(--spacing-small);
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.menu-subtitle {
+    font-size: var(--font-size-small);
+    -unity-text-align: middle-center;
+    color: var(--color-text-secondary);
+    white-space: normal;
+    padding-top: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    padding-right: 0;
+    margin-top: 0;
+    margin-bottom: var(--spacing-large);
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.menu-empty {
+    font-size: var(--font-size-small);
+    -unity-text-align: middle-center;
+    color: var(--color-text-secondary);
+    margin-top: var(--spacing-medium);
+    margin-bottom: var(--spacing-medium);
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.menu-separator {
+    height: var(--border-width);
+    background-color: var(--color-border);
+    margin-top: var(--spacing-medium);
+    margin-bottom: var(--spacing-medium);
+    margin-left: 0;
+    margin-right: 0;
+}
+
+/* ---------- MenuButton ---------- */
+
+.menu-button {
+    height: 84px;
+    margin-top: var(--spacing-small);
+    margin-bottom: var(--spacing-small);
+    margin-left: 0;
+    margin-right: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    padding-left: var(--spacing-button-horizontal);
+    padding-right: var(--spacing-button-horizontal);
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background-color: var(--color-primary-soft);
+    border-top-width: var(--border-width);
+    border-bottom-width: var(--border-width);
+    border-left-width: var(--border-width);
+    border-right-width: var(--border-width);
+    border-top-color: var(--color-border);
+    border-bottom-color: var(--color-border);
+    border-left-color: var(--color-border);
+    border-right-color: var(--color-border);
+    border-top-left-radius: var(--radius-small);
+    border-top-right-radius: var(--radius-small);
+    border-bottom-left-radius: var(--radius-small);
+    border-bottom-right-radius: var(--radius-small);
+    color: var(--color-text-primary);
+    transition-property: background-color, border-color, scale;
+    transition-duration: 0.2s, 0.2s, 0.1s;
+    transition-timing-function: ease-out-cubic;
+}
+
+.menu-button__label {
+    font-size: var(--font-size-medium);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    color: var(--color-text-primary);
+    padding: 0;
+    margin: 0;
+    transition-property: translate, color;
+    transition-duration: 0.2s, 0.2s;
+    transition-timing-function: ease-out-back, ease-out-cubic;
+}
+
+.unity-button.menu-button:hover:enabled {
+    background-color: var(--color-accent);
+    border-top-color: var(--color-accent);
+    border-bottom-color: var(--color-accent);
+    border-left-color: var(--color-accent);
+    border-right-color: var(--color-accent);
+}
+
+.menu-button:hover > .menu-button__label {
+    translate: 0 -10px;
+    color: var(--color-text-on-accent);
+}
+
+.unity-button.menu-button:active:enabled {
+    scale: 0.97 0.97;
+}
+
+.menu-button:disabled {
+    opacity: 0.4;
+}
+
+/* Variants */
+
+.menu-button--secondary {
+    height: 64px;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.menu-button--secondary > .menu-button__label {
+    font-size: var(--font-size-small);
+    color: var(--color-text-secondary);
+}
+
+.menu-button--danger {
+    background-color: var(--color-danger-soft);
+    border-top-color: var(--color-danger);
+    border-bottom-color: var(--color-danger);
+    border-left-color: var(--color-danger);
+    border-right-color: var(--color-danger);
+}
+
+.unity-button.menu-button--danger:hover:enabled {
+    background-color: var(--color-danger);
+    border-top-color: var(--color-danger);
+    border-bottom-color: var(--color-danger);
+    border-left-color: var(--color-danger);
+    border-right-color: var(--color-danger);
+}

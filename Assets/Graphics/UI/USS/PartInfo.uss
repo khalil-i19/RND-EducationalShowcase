@@ -1,0 +1,132 @@
+/*
+ * PartInfo.uss — screen-space info panel of the selected part (UXML/PartInfoPanel.uxml). Uses the tokens in Main.uss.
+ * Opening is animated by AnimatedPanel, changing part by LabelTransition (inline size and colour of the labels).
+ * Opacity and margin-right of .part-info are animated by the PartInfoPanel hide TweenPlayer (inline styles): keep their
+ * resting values here at 1 / 0.
+ * Imported by Theme/Main.tss.
+ */
+
+.part-info-root {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.part-info {
+    position: absolute;
+    top: var(--spacing-large);
+    right: var(--spacing-large);
+    width: 560px;
+    max-height: 70%;
+    opacity: 1;
+    margin-right: 0;
+    padding-top: var(--spacing-large);
+    padding-bottom: var(--spacing-large);
+    padding-left: var(--spacing-large);
+    padding-right: var(--spacing-large);
+}
+
+.part-info__content {
+    flex-shrink: 1;
+    min-height: 0;
+}
+
+.part-info__header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-small);
+}
+
+.part-info__category {
+    padding-top: 4px;
+    padding-bottom: 4px;
+    padding-left: var(--spacing-medium);
+    padding-right: var(--spacing-medium);
+    font-size: var(--font-size-small);
+    -unity-font-style: bold;
+    /* One line, also while its width is animated. */
+    white-space: nowrap;
+    color: var(--color-text-on-accent);
+    background-color: var(--color-accent);
+    border-top-left-radius: var(--radius-small);
+    border-top-right-radius: var(--radius-small);
+    border-bottom-left-radius: var(--radius-small);
+    border-bottom-right-radius: var(--radius-small);
+}
+
+.part-info__close {
+    width: 48px;
+    height: 48px;
+    margin-top: 0;
+    margin-bottom: 0;
+    margin-left: var(--spacing-small);
+    margin-right: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    padding-right: 0;
+    font-size: var(--font-size-small);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    color: var(--color-text-secondary);
+    background-color: var(--color-primary-soft);
+    border-top-width: var(--border-width);
+    border-bottom-width: var(--border-width);
+    border-left-width: var(--border-width);
+    border-right-width: var(--border-width);
+    border-top-color: rgba(0, 0, 0, 0);
+    border-bottom-color: rgba(0, 0, 0, 0);
+    border-left-color: rgba(0, 0, 0, 0);
+    border-right-color: rgba(0, 0, 0, 0);
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    transition-duration: 0s;
+}
+
+.unity-button.part-info__close:hover:enabled {
+    color: var(--color-text-primary);
+    background-color: var(--color-primary-soft);
+    border-top-color: var(--color-border);
+    border-bottom-color: var(--color-border);
+    border-left-color: var(--color-border);
+    border-right-color: var(--color-border);
+}
+
+.unity-button.part-info__close:active:enabled {
+    color: var(--color-text-on-accent);
+    background-color: var(--color-primary);
+}
+
+.part-info__name {
+    font-size: var(--font-size-large);
+    -unity-font-style: bold;
+    white-space: normal;
+    color: var(--color-text-primary);
+}
+
+.part-info__separator {
+    height: var(--border-width);
+    margin-top: var(--spacing-medium);
+    margin-bottom: var(--spacing-medium);
+    background-color: var(--color-border);
+}
+
+.part-info__scroll {
+    flex-shrink: 1;
+    min-height: 0;
+}
+
+.part-info__description {
+    font-size: var(--font-size-small);
+    white-space: normal;
+    color: var(--color-text-secondary);
+}
+
+.part-info__description--empty {
+    -unity-font-style: italic;
+}

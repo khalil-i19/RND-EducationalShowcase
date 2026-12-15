@@ -1,0 +1,136 @@
+/*
+ * Toolbar.uss — screen-space view toolbar (UXML/ViewToolbar.uxml). Uses the tokens in Main.uss.
+ * Like the dialog, buttons get an instant hover highlight only (no animated world-space hover effect).
+ * Imported by Theme/Main.tss.
+ */
+
+.view-toolbar-root {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    justify-content: flex-end;
+    align-items: flex-end;
+    padding-bottom: var(--spacing-large);
+    padding-right: var(--spacing-large);
+}
+
+.view-toolbar {
+    flex-direction: row;
+    align-items: center;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    padding-left: 12px;
+    padding-right: 12px;
+}
+
+.view-toolbar__group {
+    flex-direction: row;
+    align-items: center;
+}
+
+.view-toolbar__separator {
+    width: var(--border-width);
+    height: 40px;
+    background-color: var(--color-border);
+    margin-left: var(--spacing-small);
+    margin-right: var(--spacing-small);
+}
+
+.view-toolbar__hint-panel {
+    margin-bottom: var(--spacing-small);
+    padding-top: 12px;
+    padding-bottom: 12px;
+    padding-left: var(--spacing-medium);
+    padding-right: var(--spacing-medium);
+}
+
+.view-toolbar__hint {
+    font-size: var(--font-size-small);
+    -unity-text-align: middle-center;
+    color: var(--color-text-secondary);
+    margin: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.toolbar-button {
+    min-width: 64px;
+    height: 56px;
+    margin-top: 0;
+    margin-bottom: 0;
+    margin-left: 4px;
+    margin-right: 4px;
+    padding-top: 0;
+    padding-bottom: 0;
+    padding-left: var(--spacing-medium);
+    padding-right: var(--spacing-medium);
+    font-size: var(--font-size-small);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    color: var(--color-text-primary);
+    background-color: var(--color-primary-soft);
+    border-top-width: var(--border-width);
+    border-bottom-width: var(--border-width);
+    border-left-width: var(--border-width);
+    border-right-width: var(--border-width);
+    border-top-color: rgba(0, 0, 0, 0);
+    border-bottom-color: rgba(0, 0, 0, 0);
+    border-left-color: rgba(0, 0, 0, 0);
+    border-right-color: rgba(0, 0, 0, 0);
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    transition-duration: 0s;
+}
+
+.unity-button.toolbar-button:hover:enabled {
+    background-color: var(--color-primary-soft);
+    border-top-color: var(--color-border);
+    border-bottom-color: var(--color-border);
+    border-left-color: var(--color-border);
+    border-right-color: var(--color-border);
+}
+
+.unity-button.toolbar-button:active:enabled {
+    color: var(--color-text-on-accent);
+    background-color: var(--color-primary);
+}
+
+/* Selected left-drag tool. */
+.toolbar-button--selected,
+.unity-button.toolbar-button--selected:hover:enabled {
+    background-color: var(--color-accent);
+    color: var(--color-text-on-accent);
+    border-top-color: var(--color-accent);
+    border-bottom-color: var(--color-accent);
+    border-left-color: var(--color-accent);
+    border-right-color: var(--color-accent);
+}
+
+/* Greyed out rather than faded, so the fill stays solid on the see-through panel. */
+.unity-button.toolbar-button:disabled {
+    opacity: 1;
+    color: var(--color-disabled);
+    background-color: var(--color-primary-soft);
+    border-top-color: rgba(0, 0, 0, 0);
+    border-bottom-color: rgba(0, 0, 0, 0);
+    border-left-color: rgba(0, 0, 0, 0);
+    border-right-color: rgba(0, 0, 0, 0);
+}
+
+.unity-button.toolbar-button--selected:disabled {
+    color: var(--color-text-on-accent);
+    background-color: var(--color-disabled);
+}
+
+.toolbar-button--icon {
+    min-width: 56px;
+    padding-left: 0;
+    padding-right: 0;
+    font-size: var(--font-size-medium);
+}

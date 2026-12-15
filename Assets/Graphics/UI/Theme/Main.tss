@@ -1,0 +1,9 @@
+@import url("unity-theme://default");
+@import url("/Assets/Graphics/UI/USS/Main.uss");
+@import url("/Assets/Graphics/UI/USS/Menu.uss");
+@import url("/Assets/Graphics/UI/USS/Panel.uss");
+@import url("/Assets/Graphics/UI/USS/Dialog.uss");
+@import url("/Assets/Graphics/UI/USS/Toolbar.uss");
+@import url("/Assets/Graphics/UI/USS/PartInfo.uss");
+@import url("/Assets/Graphics/UI/USS/MachineControl.uss");
+VisualElement {}

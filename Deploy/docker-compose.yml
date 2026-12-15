@@ -1,0 +1,30 @@
+# Educational Showcase — Unity WebGL (Gzip build) served by its own nginx container.
+# Kept fully separate from the VTTS stack: own compose project, own network, own port.
+#
+# Layout on the VM (folder that holds this file):
+#   docker-compose.yml
+#   nginx.conf
+#   site/            <- contents of the Unity Build folder (index.html, Build/, TemplateData/)
+#
+# Start:   docker compose up -d
+# Stop:    docker compose down
+# URL:     http://<vm-ip>:8090/
+
+name: edu-showcase
+
+services:
+  web:
+    # Same image the VTTS load balancer already uses on this VM, so nothing new is pulled.
+    image: nginx:1.31.8-alpine
+    container_name: edu-showcase-web
+    restart: unless-stopped
+    ports:
+      - "8090:80"
+    volumes:
+      - ./site:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - showcase
+
+networks:
+  showcase: {}

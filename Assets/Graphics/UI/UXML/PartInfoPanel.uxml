@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Screen-space info panel for the selected InteractablePart, driven by PartInfoPanel. Hidden (class "hidden")
+    until a part is selected. Opening is AnimatedPanel's reveal; the closing
+    tween targets "part-info-panel" (opacity, margin-right slide).
+    Styles come from the panel theme (Theme/Main.tss -> Main.uss tokens + PartInfo.uss).
+-->
+<ui:UXML
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ui="UnityEngine.UIElements"
+    xmlns:uie="UnityEditor.UIElements"
+    xsi:noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd"
+    editor-extension-mode="False"
+>
+    <ui:VisualElement name="part-info-root" class="part-info-root" picking-mode="Ignore">
+        <AnimatedPanel name="part-info-panel" class="part-info hidden">
+            <ui:VisualElement name="part-info-content" class="part-info__content">
+                <ui:VisualElement name="part-info-header" class="part-info__header">
+                    <ui:Label name="part-info-category" text="Category" class="part-info__category" />
+                    <ui:Button name="part-info-close" text="X" tooltip="Close" class="part-info__close" />
+                </ui:VisualElement>
+                <ui:Label name="part-info-name" text="Part name" class="part-info__name" />
+                <ui:VisualElement class="part-info__separator" picking-mode="Ignore" />
+                <ui:ScrollView name="part-info-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden" class="part-info__scroll">
+                    <ui:Label name="part-info-description" text="Description" class="part-info__description" />
+                </ui:ScrollView>
+            </ui:VisualElement>
+        </AnimatedPanel>
+    </ui:VisualElement>
+</ui:UXML>

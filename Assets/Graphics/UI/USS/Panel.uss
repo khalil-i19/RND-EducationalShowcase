@@ -1,0 +1,56 @@
+/*
+ * Panel.uss — look of every screen-space panel (AnimatedPanel control): square corners, a thin black border, then a
+ * small see-through gap, then the see-through white background. The parts are children of the panel so that they can be animated;
+ * component sheets only set size and padding (measured from the outside of the border).
+ * Imported by Theme/Main.tss.
+ */
+
+.animated-panel__fill {
+    position: absolute;
+    left: var(--panel-inset);
+    top: var(--panel-inset);
+    right: var(--panel-inset);
+    bottom: var(--panel-inset);
+    background-color: var(--color-panel);
+}
+
+.animated-panel__edge {
+    position: absolute;
+    background-color: var(--color-border);
+}
+
+.animated-panel__edge--bottom {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: var(--border-width);
+}
+
+.animated-panel__edge--left {
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: var(--border-width);
+}
+
+.animated-panel__edge--right {
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: var(--border-width);
+}
+
+/* The top closes from both corners: two halves. */
+.animated-panel__edge--top-left {
+    left: 0;
+    right: 50%;
+    top: 0;
+    height: var(--border-width);
+}
+
+.animated-panel__edge--top-right {
+    left: 50%;
+    right: 0;
+    top: 0;
+    height: var(--border-width);
+}

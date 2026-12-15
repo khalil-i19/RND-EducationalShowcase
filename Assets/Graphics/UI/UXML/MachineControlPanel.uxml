@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Screen-space controls of the machine on display (steam turbine), driven by MachineControlPanel. Hidden (class
+    "hidden") unless that machine is open. Button texts change with the machine's state.
+    Styles come from the panel theme (Theme/Main.tss -> Main.uss tokens + Toolbar.uss buttons + MachineControl.uss).
+-->
+<ui:UXML
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ui="UnityEngine.UIElements"
+    xmlns:uie="UnityEditor.UIElements"
+    xsi:noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd"
+    editor-extension-mode="False"
+>
+    <ui:VisualElement name="machine-control-root" class="machine-control-root" picking-mode="Ignore">
+        <AnimatedPanel name="machine-control" class="machine-control hidden">
+            <ui:VisualElement class="machine-control__header">
+                <ui:Label name="machine-title" text="Machine" class="machine-control__title" />
+                <ui:Button name="machine-about" text="About" tooltip="Show the description" class="toolbar-button machine-control__about" />
+            </ui:VisualElement>
+            <ui:Label name="machine-status" text="Stopped" class="machine-control__status" />
+            <ui:VisualElement class="machine-control__buttons">
+                <ui:Button name="machine-engine" text="Start engine" tooltip="Turn the rotor and let steam flow through the machine" class="toolbar-button machine-control__button" />
+                <ui:Button name="machine-cutaway" text="Cutaway" tooltip="Cut the casing and pipes open" class="toolbar-button machine-control__button" />
+                <ui:Button name="machine-assembly" text="Disassemble" tooltip="Take the machine apart" class="toolbar-button machine-control__button" />
+            </ui:VisualElement>
+        </AnimatedPanel>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,57 @@
+/*
+ * MachineControl.uss — controls of the machine on display (UXML/MachineControlPanel.uxml). Uses the tokens in Main.uss
+ * and the button styles in Toolbar.uss. Bottom left, across from the view toolbar. Imported by Theme/Main.tss.
+ */
+
+.machine-control-root {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    justify-content: flex-end;
+    align-items: flex-start;
+    padding-bottom: var(--spacing-large);
+    padding-left: var(--spacing-large);
+}
+
+.machine-control {
+    padding-top: var(--spacing-medium);
+    padding-bottom: var(--spacing-medium);
+    padding-left: var(--spacing-medium);
+    padding-right: var(--spacing-medium);
+}
+
+.machine-control__header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.machine-control__title {
+    font-size: var(--font-size-medium);
+    -unity-font-style: bold;
+    color: var(--color-text-primary);
+}
+
+.machine-control__about {
+    height: 44px;
+    color: var(--color-accent);
+}
+
+.machine-control__status {
+    font-size: var(--font-size-small);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-medium);
+}
+
+.machine-control__buttons {
+    flex-direction: row;
+}
+
+/* Same look as every toolbar button (Toolbar.uss). Fixed width: the texts change, the layout shouldn't. */
+.machine-control__button {
+    width: 190px;
+    padding-left: 0;
+    padding-right: 0;
+}

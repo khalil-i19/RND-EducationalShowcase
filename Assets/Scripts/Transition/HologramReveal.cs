@@ -195,8 +195,12 @@ public class HologramReveal : MonoBehaviour
     {
         EnsureActive();
         EnsureInitialized();
-        if (showAfterCameraBlend && playDirection == 0 && Progress <= 0f)
+        // <= 0: a Hide called while already hidden (e.g. from an On Disable event as the object is switched off) never gets
+        // to finish, and must not make this look like a hide in progress, which would skip the wait.
+        if (showAfterCameraBlend && playDirection <= 0 && Progress <= 0f)
         {
+            playDirection = 0;
+            linearTime = 0f;
             waitingForCamera = true;
             cameraWaitFrames = CameraPickupFrames;
             cameraWaitDeadline = Time.unscaledTime + maxCameraWait;

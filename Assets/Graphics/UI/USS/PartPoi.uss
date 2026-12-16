@@ -1,0 +1,39 @@
+/*
+ * PartPoi.uss — numbered markers of the selected part's sub-parts (PartPoiOverlay). Uses the tokens in Main.uss.
+ * The buttons are .dialog-button (Dialog.uss) made round, so colours, border, hover and pressed looks are shared.
+ * Position, opacity and the line's length and angle are set by the script. Imported by Theme/Main.tss, after Dialog.uss.
+ */
+
+.part-poi-root {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.part-poi__line {
+    position: absolute;
+    left: 0;
+    top: 0;
+    -unity-background-image-tint-color: var(--color-border);
+}
+
+.part-poi {
+    position: absolute;
+    left: 0;
+    top: 0;
+    flex-grow: 0;
+    flex-basis: auto;
+    width: 56px;
+    height: 56px;
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 0;
+    padding-right: 0;
+    font-size: var(--font-size-small);
+    border-top-left-radius: 28px;
+    border-top-right-radius: 28px;
+    border-bottom-left-radius: 28px;
+    border-bottom-right-radius: 28px;
+}

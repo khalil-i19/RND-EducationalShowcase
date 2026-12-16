@@ -6,4 +6,5 @@
 @import url("/Assets/Graphics/UI/USS/Toolbar.uss");
 @import url("/Assets/Graphics/UI/USS/PartInfo.uss");
 @import url("/Assets/Graphics/UI/USS/MachineControl.uss");
+@import url("/Assets/Graphics/UI/USS/PartPoi.uss");
 VisualElement {}

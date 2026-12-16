@@ -18,6 +18,8 @@ public class ShowcaseViewable : MonoBehaviour
     [SerializeField] GameObject root;
     [Tooltip("What the camera frames and is kept looking at. Empty = this transform.")]
     [SerializeField] Transform focusTarget;
+    [Tooltip("A place seen from inside (building, facility) rather than an object: no effects (corners, rings) around it.")]
+    [SerializeField] bool isEnvironment;
 
     [Header("Overview (shown in the side panel on open)")]
     [SerializeField] string title;
@@ -34,6 +36,7 @@ public class ShowcaseViewable : MonoBehaviour
     public HologramReveal Reveal => reveal;
     public GameObject Root => root;
     public Transform FocusTarget => focusTarget != null ? focusTarget : transform;
+    public bool IsEnvironment => isEnvironment;
     public Transform Viewpoint => viewpoint;
     public float ViewpointPivotDistance => viewpointPivotDistance;
 
